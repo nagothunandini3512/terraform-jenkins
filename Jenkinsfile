@@ -1,5 +1,5 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v3)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v4)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
 // Pipeline: test-infra (test_infra) | Mode: SingleBranch | Branch: main
 // ============================================================================
@@ -67,7 +67,7 @@ spec:
 
   post {
     always {
-      echo "Completed test-infra on branch main (Config v3)"
+      echo "Completed test-infra on branch main (Config v4)"
     }
   }
 }
