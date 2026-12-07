@@ -1,11 +1,27 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v2)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v3)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
 // Pipeline: test-infra (test_infra) | Mode: SingleBranch | Branch: main
 // ============================================================================
 
 pipeline {
-  agent any
+  agent {
+    kubernetes {
+      yaml '''
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+    - name: terraform
+      image: hashicorp/terraform:1.9
+      command:
+        - /bin/sh
+        - -c
+        - "sleep 8640000"
+      tty: true
+'''
+    }
+  }
 
   options {
     timestamps()
@@ -40,8 +56,10 @@ pipeline {
       }
       steps {
         // Step: Terraform Init (TerraformInit)
-        withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: "${AWS_CREDENTIALS_ID}", accessKeyVariable: 'AWS_ACCESS_KEY_ID', secretKeyVariable: 'AWS_SECRET_ACCESS_KEY']]) {
-          sh 'terraform -chdir=terraform-ec2-project/terraform-ec2-project/terraform/dev init'
+        container('terraform') {
+          withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: "${AWS_CREDENTIALS_ID}", accessKeyVariable: 'AWS_ACCESS_KEY_ID', secretKeyVariable: 'AWS_SECRET_ACCESS_KEY']]) {
+            sh 'terraform -chdir=terraform-ec2-project/terraform-ec2-project/terraform/dev init'
+          }
         }
       }
     }
@@ -49,7 +67,7 @@ pipeline {
 
   post {
     always {
-      echo "Completed test-infra on branch main (Config v2)"
+      echo "Completed test-infra on branch main (Config v3)"
     }
   }
 }
