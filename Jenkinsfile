@@ -1,5 +1,5 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v1)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v2)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
 // Pipeline: aws (aws) | Mode: SingleBranch | Branch: main
 // ============================================================================
@@ -67,7 +67,7 @@ spec:
 
   post {
     always {
-      echo "Completed aws on branch main (Config v1)"
+      echo "Completed aws on branch main (Config v2)"
     }
   }
 }
