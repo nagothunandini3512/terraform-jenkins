@@ -1,7 +1,7 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v4)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v1)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
-// Pipeline: test-infra (test_infra) | Mode: SingleBranch | Branch: main
+// Pipeline: aws (aws) | Mode: SingleBranch | Branch: main
 // ============================================================================
 
 pipeline {
@@ -30,11 +30,11 @@ spec:
   }
 
   environment {
-    PIPELINE_NAME = "test-infra"
+    PIPELINE_NAME = "aws"
     PIPELINE_MODE = "SingleBranch"
     TARGET_BRANCH = "main"
     INFRA_PROVIDER = "Terraform"
-    AWS_CREDENTIALS_ID = "test-infra-aws-creds"
+    AWS_CREDENTIALS_ID = "aws-aws-creds"
     AWS_DEFAULT_REGION = "ap-south-1"
     AWS_REGION = "ap-south-1"
   }
@@ -67,7 +67,7 @@ spec:
 
   post {
     always {
-      echo "Completed test-infra on branch main (Config v4)"
+      echo "Completed aws on branch main (Config v1)"
     }
   }
 }
