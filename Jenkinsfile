@@ -1,7 +1,7 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v2)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v1)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
-// Pipeline: aws (aws) | Mode: SingleBranch | Branch: main
+// Pipeline: infra-pipeline (infra_pipeline) | Mode: SingleBranch | Branch: main
 // ============================================================================
 
 pipeline {
@@ -30,11 +30,11 @@ spec:
   }
 
   environment {
-    PIPELINE_NAME = "aws"
+    PIPELINE_NAME = "infra-pipeline"
     PIPELINE_MODE = "SingleBranch"
     TARGET_BRANCH = "main"
     INFRA_PROVIDER = "Terraform"
-    AWS_CREDENTIALS_ID = "aws-aws-creds"
+    AWS_CREDENTIALS_ID = "infra-pipeline-aws-creds"
     AWS_DEFAULT_REGION = "ap-south-1"
     AWS_REGION = "ap-south-1"
   }
@@ -63,11 +63,27 @@ spec:
         }
       }
     }
+
+    // Branch Stage for "main"
+    stage('Terraform Plan') {
+      environment {
+        AWS_DEFAULT_REGION = 'ap-south-1'
+        AWS_REGION = 'ap-south-1'
+      }
+      steps {
+        // Step: Terraform Plan (TerraformPlan)
+        container('terraform') {
+          withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: "${AWS_CREDENTIALS_ID}", accessKeyVariable: 'AWS_ACCESS_KEY_ID', secretKeyVariable: 'AWS_SECRET_ACCESS_KEY']]) {
+            sh 'terraform -chdir=terraform-ec2-project/terraform-ec2-project/terraform/dev plan -input=false -out=tfplan'
+          }
+        }
+      }
+    }
   }
 
   post {
     always {
-      echo "Completed aws on branch main (Config v2)"
+      echo "Completed infra-pipeline on branch main (Config v1)"
     }
   }
 }
