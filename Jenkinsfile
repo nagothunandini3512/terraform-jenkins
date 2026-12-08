@@ -1,5 +1,5 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v3)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v4)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
 // Pipeline: infra-pipeline (infra_pipeline) | Mode: SingleBranch | Branch: main
 // ============================================================================
@@ -26,7 +26,7 @@ spec:
   options {
     timestamps()
     disableConcurrentBuilds()
-    timeout(time: 60, unit: 'MINUTES')
+    timeout(time: 1500, unit: 'MINUTES')
   }
 
   environment {
@@ -79,11 +79,36 @@ spec:
         }
       }
     }
+
+    // Branch Stage for "main"
+    stage('Approval') {
+      steps {
+        // Step: Manual Approval (ManualApproval)
+        catchError(buildResult: null, stageResult: 'UNSTABLE') {
+          emailext(
+            to: 'medajyoshna5@gmail.com',
+            subject: "Approval Required - Manual Release Sign-off - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+            mimeType: 'text/html',
+            body: """
+        <p>Pipeline <b>${env.JOB_NAME}</b> build <b>#${env.BUILD_NUMBER}</b> on branch <b>${env.BRANCH_NAME ?: env.TARGET_BRANCH}</b> requires approval.</p>
+        <p>can u please approve this</p>
+        <p><a href="${env.BUILD_URL}input/">Review and Approve / Reject</a></p>
+      """
+          )
+        }
+        timeout(time: 24, unit: 'HOURS') {
+          input(
+            message: 'Please review upstream build & security results before proceeding.',
+            ok: 'Approve'
+          )
+        }
+      }
+    }
   }
 
   post {
     always {
-      echo "Completed infra-pipeline on branch main (Config v3)"
+      echo "Completed infra-pipeline on branch main (Config v4)"
     }
   }
 }
